@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Repository } from "@/app/repository";
-import { getTodayLocalDate } from "@/domain/clock";
+import { getTodayLocalDate } from "@/app/localDate";
 import type { DailyMemo, WbsItem } from "@/domain/types";
 import { AppShell } from "@/ui/AppShell";
 import type { ScreenId } from "@/ui/screens";

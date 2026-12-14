@@ -1,15 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { getTodayLocalDate, setTodayOverride } from "@/domain/clock";
+import { getTodayLocalDate } from "@/app/localDate";
 
-describe("clock", () => {
+describe("getTodayLocalDate", () => {
   afterEach(() => {
-    setTodayOverride(undefined);
     vi.useRealTimers();
-  });
-
-  it("returns override when set", () => {
-    setTodayOverride("2026-05-01");
-    expect(getTodayLocalDate()).toBe("2026-05-01");
   });
 
   it("formats the system local date as YYYY-MM-DD", () => {

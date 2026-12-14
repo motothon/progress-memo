@@ -59,6 +59,22 @@ describe("parseWbsPaste", () => {
     expect(result.ok).toBe(false);
   });
 
+  it("allows empty assignee in a row", () => {
+    const result = parseWbsPaste("3\ttask\t\t\t\n", []);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.items[0]?.assignee).toBe("");
+    }
+  });
+
+  it("rejects empty task name", () => {
+    const result = parseWbsPaste("1\t\tA\t\t\n", []);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors[0]?.reason).toBe("作業名を入力してください");
+    }
+  });
+
   it("accepts empty paste as zero items", () => {
     const result = parseWbsPaste("\n\n", []);
     expect(result.ok).toBe(true);

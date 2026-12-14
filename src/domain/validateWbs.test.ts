@@ -60,9 +60,13 @@ describe("validateWbs", () => {
     expect(bad.ok).toBe(false);
   });
 
-  it("requires name and assignee", () => {
+  it("requires name but allows empty assignee", () => {
     expect(validateWbsFields({ no: "1", name: "", assignee: "a" }).ok).toBe(false);
-    expect(validateWbsFields({ no: "1", name: "n", assignee: "" }).ok).toBe(false);
+    const emptyAssignee = validateWbsFields({ no: "1", name: "n", assignee: "" });
+    expect(emptyAssignee.ok).toBe(true);
+    if (emptyAssignee.ok) {
+      expect(emptyAssignee.item.assignee).toBe("");
+    }
   });
 
   it("sets both planned dates when both are provided", () => {

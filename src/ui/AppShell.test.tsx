@@ -115,13 +115,31 @@ describe("AppShell", () => {
     expect(screen.getByTestId("overall-progress")).toHaveTextContent("前回 0% → 今日 50%（+50）");
   });
 
-  it("switches screens from the nav", async () => {
+  it("switches all four screens from the nav", async () => {
     const user = userEvent.setup();
     render(<Harness />);
+
+    expect(screen.getByRole("heading", { level: 2, name: "WBS" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "WBS" })).toHaveClass("active");
+    expect(screen.getByRole("button", { name: "WBS" })).toHaveAttribute("aria-current", "page");
+
     await user.click(screen.getByRole("button", { name: "今日のメモ" }));
     expect(screen.getByRole("heading", { level: 2, name: "今日のメモ" })).toBeInTheDocument();
     expect(screen.queryByTestId("wbs-screen")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "今日のメモ" })).toHaveClass("active");
+    expect(screen.getByRole("button", { name: "今日のメモ" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("button", { name: "WBS" })).not.toHaveClass("active");
+
+    await user.click(screen.getByRole("button", { name: "要確認" }));
+    expect(screen.getByRole("heading", { level: 2, name: "要確認" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "要確認" })).toHaveClass("active");
+
+    await user.click(screen.getByRole("button", { name: "Excel出力" }));
+    expect(screen.getByRole("heading", { level: 2, name: "Excel出力" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Excel出力" })).toHaveClass("active");
+
     await user.click(screen.getByRole("button", { name: "WBS" }));
     expect(screen.getByTestId("wbs-screen")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "WBS" })).toHaveClass("active");
   });
 });

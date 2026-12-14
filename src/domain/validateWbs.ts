@@ -78,9 +78,6 @@ export function validateWbsFields(input: {
   if (name === "") {
     return { ok: false, reason: "作業名を入力してください" };
   }
-  if (assignee === "") {
-    return { ok: false, reason: "担当を入力してください" };
-  }
   let plannedStart = optionalPlannedField(input.plannedStart);
   let plannedEnd = optionalPlannedField(input.plannedEnd);
   if (plannedStart !== undefined) {

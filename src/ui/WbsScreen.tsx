@@ -159,7 +159,11 @@ export function WbsScreen({ repository, items, memos, today, onItemsChanged }: W
           <textarea
             aria-label="貼り付けテキスト"
             value={pasteText}
-            onChange={(e) => setPasteText(e.target.value)}
+            onChange={(e) => {
+              setPasteText(e.target.value);
+              setPastePreview(null);
+              setPasteErrors(null);
+            }}
             rows={5}
           />
           <div className="wbs-paste-actions">
