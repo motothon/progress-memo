@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "vitest",
+  "reporters": ["clear-text", "progress"],
+  "coverageAnalysis": "off",
+  "checkers": ["typescript"],
+  "tsconfigFile": "tsconfig.app.json",
+  "thresholds": {
+    "break": 100
+  },
+  "mutator": {
+    "excludedMutations": [
+      "StringLiteral",
+      "ObjectLiteral",
+      "ArrayDeclaration",
+      "ArrowFunction",
+      "BlockStatement",
+      "MethodExpression",
+      "Regex",
+      "UpdateOperator",
+      "AssignmentOperator",
+      "OptionalChaining"
+    ]
+  },
+  "vitest": {
+    "configFile": "vitest.config.ts"
+  }
+}
