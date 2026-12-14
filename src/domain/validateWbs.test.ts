@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  isValidCalendarParts,
   isValidWbsNoFormat,
   normalizePlannedDate,
   validateNewWbs,
@@ -7,6 +8,12 @@ import {
 } from "@/domain/validateWbs";
 
 describe("validateWbs", () => {
+  it("isValidCalendarParts rejects invalid y/m/d combinations", () => {
+    expect(isValidCalendarParts(2024, 2, 29)).toBe(true);
+    expect(isValidCalendarParts(2026, 2, 30)).toBe(false);
+    expect(isValidCalendarParts(2026, 13, 1)).toBe(false);
+    expect(isValidCalendarParts(2026, 1, 32)).toBe(false);
+  });
   it("accepts dotted numeric WBS numbers", () => {
     expect(isValidWbsNoFormat("3.2")).toBe(true);
     expect(isValidWbsNoFormat("1.10")).toBe(true);
@@ -62,6 +69,21 @@ describe("validateWbs", () => {
     if (both.ok) {
       expect(both.item.plannedStart).toBe("2026-01-01");
       expect(both.item.plannedEnd).toBe("2026-01-02");
+    }
+  });
+
+  it("treats whitespace-only planned dates as omitted", () => {
+    const blank = validateWbsFields({
+      no: "1",
+      name: "n",
+      assignee: "a",
+      plannedStart: "   ",
+      plannedEnd: "  \t ",
+    });
+    expect(blank.ok).toBe(true);
+    if (blank.ok) {
+      expect(blank.item).not.toHaveProperty("plannedStart");
+      expect(blank.item).not.toHaveProperty("plannedEnd");
     }
   });
 

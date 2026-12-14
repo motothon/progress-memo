@@ -138,7 +138,7 @@ export function WbsScreen({ repository, items, memos, today, onItemsChanged }: W
   };
 
   const handlePasteRegister = async () => {
-    if (pastePreview === null || pastePreview.length < 1) {
+    if ((pastePreview?.length ?? 0) < 1) {
       return;
     }
     for (const item of pastePreview) {
@@ -171,7 +171,7 @@ export function WbsScreen({ repository, items, memos, today, onItemsChanged }: W
             </button>
             <button
               type="button"
-              disabled={pastePreview === null || pastePreview.length < 1}
+              disabled={(pastePreview?.length ?? 0) < 1}
               onClick={() => void handlePasteRegister()}
             >
               登録

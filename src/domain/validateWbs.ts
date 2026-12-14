@@ -4,9 +4,17 @@ export function isValidWbsNoFormat(no: string): boolean {
   return /^\d+(\.\d+)*$/.test(no);
 }
 
-function isValidCalendarParts(y: number, m: number, d: number): boolean {
+export function isValidCalendarParts(y: number, m: number, d: number): boolean {
   const dt = new Date(y, m - 1, d);
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+}
+
+function optionalPlannedField(raw: string | undefined): string | undefined {
+  if (raw === undefined) {
+    return undefined;
+  }
+  const trimmed = raw.trim();
+  return trimmed === "" ? undefined : trimmed;
 }
 
 function parseIsoDate(value: string): string | null {
@@ -69,14 +77,8 @@ export function validateWbsFields(input: {
   if (assignee === "") {
     return { ok: false, reason: "担当を入力してください" };
   }
-  let plannedStart: string | undefined =
-    input.plannedStart === undefined || input.plannedStart.trim() === ""
-      ? undefined
-      : input.plannedStart;
-  let plannedEnd: string | undefined =
-    input.plannedEnd === undefined || input.plannedEnd.trim() === ""
-      ? undefined
-      : input.plannedEnd;
+  let plannedStart = optionalPlannedField(input.plannedStart);
+  let plannedEnd = optionalPlannedField(input.plannedEnd);
   if (plannedStart !== undefined) {
     const norm = normalizePlannedDate(plannedStart);
     if (norm === null) {
