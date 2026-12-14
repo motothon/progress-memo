@@ -138,10 +138,11 @@ export function WbsScreen({ repository, items, memos, today, onItemsChanged }: W
   };
 
   const handlePasteRegister = async () => {
-    if ((pastePreview?.length ?? 0) < 1) {
+    const rows = pastePreview ?? [];
+    if (rows.length < 1) {
       return;
     }
-    for (const item of pastePreview) {
+    for (const item of rows) {
       await repository.addWbs(item);
     }
     resetPaste();
