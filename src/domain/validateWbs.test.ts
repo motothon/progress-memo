@@ -22,6 +22,8 @@ describe("validateWbs", () => {
     expect(normalizePlannedDate("")).toBeUndefined();
     expect(normalizePlannedDate("not-a-date")).toBeNull();
     expect(normalizePlannedDate("2026-02-30")).toBeNull();
+    expect(normalizePlannedDate("2026/2/30")).toBeNull();
+    expect(normalizePlannedDate("2024-02-29")).toBe("2024-02-29");
   });
 
   it("validates planned date order including same-day", () => {
@@ -102,6 +104,15 @@ describe("validateWbs", () => {
         plannedEnd: "oops",
       }).ok,
     ).toBe(false);
+  });
+
+  it("omits planned date keys when not provided", () => {
+    const bare = validateWbsFields({ no: "1", name: "n", assignee: "a" });
+    expect(bare.ok).toBe(true);
+    if (bare.ok) {
+      expect(bare.item).not.toHaveProperty("plannedStart");
+      expect(bare.item).not.toHaveProperty("plannedEnd");
+    }
   });
 
   it("rejects duplicate on create", () => {

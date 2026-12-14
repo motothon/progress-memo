@@ -138,7 +138,7 @@ export function WbsScreen({ repository, items, memos, today, onItemsChanged }: W
   };
 
   const handlePasteRegister = async () => {
-    if (!pastePreview || pastePreview.length === 0) {
+    if (pastePreview === null || pastePreview.length < 1) {
       return;
     }
     for (const item of pastePreview) {
@@ -171,7 +171,7 @@ export function WbsScreen({ repository, items, memos, today, onItemsChanged }: W
             </button>
             <button
               type="button"
-              disabled={!pastePreview || pastePreview.length === 0}
+              disabled={pastePreview === null || pastePreview.length < 1}
               onClick={() => void handlePasteRegister()}
             >
               登録
@@ -186,7 +186,7 @@ export function WbsScreen({ repository, items, memos, today, onItemsChanged }: W
               ))}
             </ul>
           ) : null}
-          {pastePreview && pastePreview.length > 0 ? (
+          {pastePreview !== null && pastePreview.length > 0 ? (
             <p data-testid="wbs-paste-preview-count">{pastePreview.length} 件を登録できます</p>
           ) : null}
         </section>

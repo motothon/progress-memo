@@ -30,7 +30,7 @@ export function parseWbsPaste(text: string, existingNos: readonly string[]): Par
     }
     const no = noRaw!.trim();
     if (!isValidWbsNoFormat(no)) {
-      errors.push({ row: lineNumber, reason: "番号の書式が不正です" });
+      errors.push({ row: lineNumber, reason: "番号の書式が不正（貼り付け）" });
       continue;
     }
     if (seenNos.has(no)) {

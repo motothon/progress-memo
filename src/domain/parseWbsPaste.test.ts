@@ -49,6 +49,14 @@ describe("parseWbsPaste", () => {
   it("rejects invalid WBS number format", () => {
     const result = parseWbsPaste("x.1\tt\tA\t\t", []);
     expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors[0]?.reason).toBe("番号の書式が不正（貼り付け）");
+    }
+  });
+
+  it("rejects impossible calendar dates in pasted columns", () => {
+    const result = parseWbsPaste("1\tt\tA\t2026-02-30\t", []);
+    expect(result.ok).toBe(false);
   });
 
   it("accepts empty paste as zero items", () => {

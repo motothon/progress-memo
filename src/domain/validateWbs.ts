@@ -4,6 +4,11 @@ export function isValidWbsNoFormat(no: string): boolean {
   return /^\d+(\.\d+)*$/.test(no);
 }
 
+function isValidCalendarParts(y: number, m: number, d: number): boolean {
+  const dt = new Date(y, m - 1, d);
+  return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+}
+
 function parseIsoDate(value: string): string | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) {
@@ -12,8 +17,7 @@ function parseIsoDate(value: string): string | null {
   const y = Number(match[1]);
   const m = Number(match[2]);
   const d = Number(match[3]);
-  const dt = new Date(y, m - 1, d);
-  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+  if (!isValidCalendarParts(y, m, d)) {
     return null;
   }
   return value;
@@ -36,8 +40,7 @@ export function normalizePlannedDate(raw: string): string | undefined | null {
   const y = Number(slash[1]);
   const m = Number(slash[2]);
   const d = Number(slash[3]);
-  const dt = new Date(y, m - 1, d);
-  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+  if (!isValidCalendarParts(y, m, d)) {
     return null;
   }
   const mm = String(m).padStart(2, "0");
@@ -76,14 +79,14 @@ export function validateWbsFields(input: {
       : input.plannedEnd;
   if (plannedStart !== undefined) {
     const norm = normalizePlannedDate(plannedStart);
-    if (norm === null || norm === undefined) {
+    if (norm === null) {
       return { ok: false, reason: "予定開始の日付が不正です" };
     }
     plannedStart = norm;
   }
   if (plannedEnd !== undefined) {
     const norm = normalizePlannedDate(plannedEnd);
-    if (norm === null || norm === undefined) {
+    if (norm === null) {
       return { ok: false, reason: "予定終了の日付が不正です" };
     }
     plannedEnd = norm;

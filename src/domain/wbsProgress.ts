@@ -76,7 +76,7 @@ export function actualStart(wbsNo: string, memos: DailyMemo[]): string {
 export function actualEnd(wbsNo: string, memos: DailyMemo[]): string {
   for (const memo of sortedMemos(memos)) {
     const value = percentInMemo(memo, wbsNo);
-    if (value !== null && value === 100) {
+    if (value === 100) {
       return memo.date;
     }
   }
