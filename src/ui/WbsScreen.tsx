@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { registerWbsPasteRows } from "@/app/registerWbsPaste";
 import type { Repository } from "@/app/repository";
 import { deriveStatus } from "@/domain/deriveStatus";
 import { DuplicateWbsError } from "@/domain/errors";
@@ -139,12 +140,7 @@ export function WbsScreen({ repository, items, memos, today, onItemsChanged }: W
 
   const handlePasteRegister = async () => {
     const rows = pastePreview ?? [];
-    if (rows.length < 1) {
-      return;
-    }
-    for (const item of rows) {
-      await repository.addWbs(item);
-    }
+    await registerWbsPasteRows(repository, rows);
     resetPaste();
     onItemsChanged();
   };
