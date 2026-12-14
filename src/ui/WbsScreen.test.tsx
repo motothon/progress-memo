@@ -143,6 +143,20 @@ describe("WbsScreen", () => {
     expect(within(row).getByText("2026-01-31")).toBeInTheDocument();
   });
 
+  it("does not register when preview has zero rows", async () => {
+    const user = userEvent.setup();
+    const reload = vi.fn();
+    render(
+      <WbsScreen repository={makeRepo()} items={[]} memos={[]} today={today} onItemsChanged={reload} />,
+    );
+    fireEvent.change(screen.getByLabelText("貼り付けテキスト"), { target: { value: "\n" } });
+    await user.click(screen.getByRole("button", { name: "プレビュー" }));
+    expect(screen.queryByTestId("wbs-paste-preview-count")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "登録" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "登録" }));
+    expect(reload).not.toHaveBeenCalled();
+  });
+
   it("paste preview success and failure", async () => {
     const user = userEvent.setup();
     const reload = vi.fn();

@@ -52,6 +52,9 @@ describe("AppShell", () => {
     expect(screen.getByTestId("overall-progress")).toHaveTextContent("全体 50%");
     expect(screen.getByRole("button", { name: "WBS" })).toHaveClass("active");
     expect(screen.getByRole("button", { name: "今日のメモ" })).not.toHaveClass("active");
+    expect(screen.getByRole("button", { name: "今日のメモ" })).not.toHaveAttribute(
+      "aria-current",
+    );
     expect(screen.getByRole("button", { name: "WBS" })).toHaveAttribute("aria-current", "page");
   });
 

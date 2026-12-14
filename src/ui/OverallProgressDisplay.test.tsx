@@ -20,6 +20,16 @@ describe("OverallProgressDisplay", () => {
     expect(block).not.toHaveTextContent("前回");
   });
 
+  it("does not show delta when previous is missing even if deltaLabel is set", () => {
+    render(
+      <OverallProgressDisplay
+        summary={{ current: 30, previous: null, deltaLabel: "+5" }}
+        testId="op"
+      />,
+    );
+    expect(screen.getByTestId("op")).not.toHaveTextContent("前回");
+  });
+
   it("shows delta line when previous exists", () => {
     render(
       <OverallProgressDisplay

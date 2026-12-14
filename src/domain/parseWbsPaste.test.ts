@@ -37,6 +37,28 @@ describe("parseWbsPaste", () => {
     expect(r2.ok).toBe(false);
   });
 
+  it("treats 番号 header only on the first row", () => {
+    const text = "1.1\ttask\tA\t\t\n番号\tx\ty\t\t";
+    const result = parseWbsPaste(text, []);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors.some((e) => e.row === 2)).toBe(true);
+    }
+  });
+
+  it("rejects invalid WBS number format", () => {
+    const result = parseWbsPaste("x.1\tt\tA\t\t", []);
+    expect(result.ok).toBe(false);
+  });
+
+  it("accepts empty paste as zero items", () => {
+    const result = parseWbsPaste("\n\n", []);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.items).toHaveLength(0);
+    }
+  });
+
   it("rejects start after end", () => {
     const text = "3\tt\tT\t2026-02-02\t2026-02-01";
     const result = parseWbsPaste(text, []);

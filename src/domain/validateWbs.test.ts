@@ -17,6 +17,8 @@ describe("validateWbs", () => {
 
   it("normalizes slash dates and rejects invalid values", () => {
     expect(normalizePlannedDate("2026/3/9")).toBe("2026-03-09");
+    expect(normalizePlannedDate("2026-13-01")).toBeNull();
+    expect(normalizePlannedDate("2026-01-32")).toBeNull();
     expect(normalizePlannedDate("")).toBeUndefined();
     expect(normalizePlannedDate("not-a-date")).toBeNull();
     expect(normalizePlannedDate("2026-02-30")).toBeNull();
@@ -44,6 +46,21 @@ describe("validateWbs", () => {
   it("requires name and assignee", () => {
     expect(validateWbsFields({ no: "1", name: "", assignee: "a" }).ok).toBe(false);
     expect(validateWbsFields({ no: "1", name: "n", assignee: "" }).ok).toBe(false);
+  });
+
+  it("sets both planned dates when both are provided", () => {
+    const both = validateWbsFields({
+      no: "1",
+      name: "n",
+      assignee: "a",
+      plannedStart: "2026-01-01",
+      plannedEnd: "2026-01-02",
+    });
+    expect(both.ok).toBe(true);
+    if (both.ok) {
+      expect(both.item.plannedStart).toBe("2026-01-01");
+      expect(both.item.plannedEnd).toBe("2026-01-02");
+    }
   });
 
   it("allows omitted or empty planned dates", () => {
