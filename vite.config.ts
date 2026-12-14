@@ -9,10 +9,10 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@/domain": path.resolve(__dirname, "src/domain"),
-      "@/app": path.resolve(__dirname, "src/app"),
-      "@/infra": path.resolve(__dirname, "src/infra"),
-      "@/ui": path.resolve(__dirname, "src/ui"),
+      "@/domain": path.resolve(import.meta.dirname, "src/domain"),
+      "@/app": path.resolve(import.meta.dirname, "src/app"),
+      "@/infra": path.resolve(import.meta.dirname, "src/infra"),
+      "@/ui": path.resolve(import.meta.dirname, "src/ui"),
     },
   },
   clearScreen: false,

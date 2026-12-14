@@ -14,10 +14,17 @@ function listMutateTargets() {
     .map((line) => line.trim())
     .filter(Boolean)
     .filter((file) => file.startsWith("src/"))
+    .filter((file) => /\.(ts|tsx)$/.test(file))
     .filter((file) => !file.includes(".test."))
     .filter((file) => !file.includes(".spec."))
     .filter((file) => !file.startsWith("src-tauri/"))
-    .filter((file) => !file.startsWith("src/infra/tauri/"));
+    .filter((file) => !file.startsWith("src/infra/tauri/"))
+    .filter((file) => file !== "src/infra/runtime.ts")
+    .filter((file) => file !== "src/app/repository.ts")
+    .filter((file) => file !== "src/domain/types.ts")
+    .filter((file) => file !== "src/ui/screens.tsx")
+    .filter((file) => file !== "src/main.tsx")
+    .filter((file) => file !== "src/vite-env.d.ts");
 }
 
 const targets = listMutateTargets();

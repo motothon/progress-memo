@@ -19,4 +19,8 @@ describe("deriveStatus", () => {
     expect(() => deriveStatus(-1)).toThrow(RangeError);
     expect(() => deriveStatus(101)).toThrow(RangeError);
   });
+
+  it("throws for non-integer values", () => {
+    expect(() => deriveStatus(12.5)).toThrow(RangeError);
+  });
 });

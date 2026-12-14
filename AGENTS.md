@@ -50,7 +50,8 @@ ESLint `no-restricted-imports` で違反時は lint 失敗。
 - **数える mutator のみ**: `EqualityOperator`, `ConditionalExpression`, `LogicalOperator`, `ArithmeticOperator`, `BooleanLiteral`, `UnaryOperator`（それ以外は `excludedMutators`）
 - **閾値**: `break: 100`
 - **対象**: `npm run mutate` が `origin/main...HEAD` の差分から `src/**` の本番コードのみ（`*.test.*` と `src-tauri` 除外）
-- **除外（等価変異）**: `src/infra/tauri/**` は Tauri / Node で共有できない薄い接続のため Stryker 対象外
+- **除外（等価変異）**: `src/infra/tauri/**` と `src/infra/runtime.ts` は Tauri / Node で共有できない薄い接続のため Stryker 対象外
+- **等価変異（コメントで無効化）**: `wbsOrder.ts` のパディング／ループ境界の `EqualityOperator`（`<=` 化）は比較結果が変わらないため `Stryker disable` を付与
 
 ## PR 本文のルール
 

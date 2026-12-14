@@ -23,9 +23,17 @@ describe("AppShell", () => {
     render(<Harness />);
 
     expect(screen.getByRole("heading", { level: 2, name: "今日のメモ" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "今日のメモ" })).toHaveClass("active");
 
     await user.click(screen.getByRole("button", { name: "WBS" }));
     expect(screen.getByRole("heading", { level: 2, name: "WBS" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "WBS" })).toHaveClass("active");
+    expect(screen.getByRole("button", { name: "WBS" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("button", { name: "今日のメモ" })).not.toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("button", { name: "今日のメモ" })).not.toHaveClass("active");
 
     await user.click(screen.getByRole("button", { name: "要確認" }));
     expect(screen.getByRole("heading", { level: 2, name: "要確認" })).toBeInTheDocument();

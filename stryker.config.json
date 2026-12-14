@@ -10,7 +10,7 @@
     "break": 100
   },
   "mutator": {
-    "excludedMutators": [
+    "excludedMutations": [
       "StringLiteral",
       "ObjectLiteral",
       "ArrayDeclaration",
@@ -75,10 +75,5 @@
   "vitest": {
     "configFile": "vitest.config.ts"
   },
-  "ignorePatterns": [
-    "src/infra/tauri/**",
-    "src/**/*.test.ts",
-    "src/**/*.test.tsx",
-    "src/test/**"
-  ]
+  "ignorePatterns": ["src/infra/tauri/**"]
 }
