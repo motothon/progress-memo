@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   isValidCalendarParts,
+  optionalPlannedField,
   isValidWbsNoFormat,
   normalizePlannedDate,
   validateNewWbs,
@@ -8,6 +9,13 @@ import {
 } from "@/domain/validateWbs";
 
 describe("validateWbs", () => {
+  it("optionalPlannedField treats blank strings as undefined", () => {
+    expect(optionalPlannedField(undefined)).toBeUndefined();
+    expect(optionalPlannedField("")).toBeUndefined();
+    expect(optionalPlannedField("   ")).toBeUndefined();
+    expect(optionalPlannedField("2026-01-01")).toBe("2026-01-01");
+  });
+
   it("isValidCalendarParts rejects invalid y/m/d combinations", () => {
     expect(isValidCalendarParts(2024, 2, 29)).toBe(true);
     expect(isValidCalendarParts(2026, 2, 30)).toBe(false);

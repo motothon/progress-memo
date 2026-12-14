@@ -6,15 +6,19 @@ export function isValidWbsNoFormat(no: string): boolean {
 
 export function isValidCalendarParts(y: number, m: number, d: number): boolean {
   const dt = new Date(y, m - 1, d);
-  return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  const normalized = `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`;
+  return normalized === `${y}-${m}-${d}`;
 }
 
-function optionalPlannedField(raw: string | undefined): string | undefined {
+export function optionalPlannedField(raw: string | undefined): string | undefined {
   if (raw === undefined) {
     return undefined;
   }
   const trimmed = raw.trim();
-  return trimmed === "" ? undefined : trimmed;
+  if (trimmed.length === 0) {
+    return undefined;
+  }
+  return trimmed;
 }
 
 function parseIsoDate(value: string): string | null {
