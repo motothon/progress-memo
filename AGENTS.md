@@ -18,6 +18,7 @@
 | `npm run lint:layer-guard` | 層違反サンプルが ESLint で弾かれることを確認 |
 | `npm run typecheck` | TypeScript |
 | `npm test` | Vitest + Testing Library |
+| `npm run e2e` | Playwright（Chromium）。Vite はポート **5673**（`playwright.config.ts` の `webServer`） |
 | `npm run build:web` | 静的 Web ビルド |
 | `npm run mutate` | Stryker（`origin/main` 差分の変更ファイルのみ） |
 | `npm run tauri build` | Windows インストーラ（手動 / `windows-build` workflow） |
