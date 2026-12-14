@@ -1,6 +1,5 @@
 import type { Repository } from "@/app/repository";
 import { DuplicateWbsError } from "@/domain/errors";
-import { sortMemoEntries } from "@/domain/sortMemoEntries";
 import { sortWbsItems } from "@/domain/wbsOrder";
 import { validateDailyMemo } from "@/domain/validateDailyMemo";
 import type { DailyMemo, WbsItem } from "@/domain/types";
@@ -70,9 +69,7 @@ export class WebRepository implements Repository {
     if (!memo) {
       return null;
     }
-    const copy = structuredClone(memo);
-    copy.entries = sortMemoEntries(copy.entries);
-    return copy;
+    return structuredClone(memo);
   }
 
   async saveDailyMemo(memo: DailyMemo): Promise<void> {

@@ -20,7 +20,16 @@ const layerRestriction = (patterns) => ({
 });
 
 export default tseslint.config(
-  { ignores: ["dist", "src-tauri/target", "coverage", "reports", ".stryker-tmp"] },
+  {
+    ignores: [
+      "dist",
+      "src-tauri/target",
+      "coverage",
+      "reports",
+      ".stryker-tmp",
+      "scripts/eslint-layer-fixtures/**",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
@@ -41,10 +50,14 @@ export default tseslint.config(
     files: ["src/main.tsx"],
     rules: {
       "react-refresh/only-export-components": "off",
+      "no-restricted-imports": "off",
     },
   },
   layerRestriction({
-    files: ["src/domain/**/*.{ts,tsx}"],
+    files: [
+      "src/domain/**/*.{ts,tsx}",
+      "scripts/eslint-layer-fixtures/**/*.{ts,tsx}",
+    ],
     forbidden: [
       "@/app",
       "@/app/**",

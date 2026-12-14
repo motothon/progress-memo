@@ -18,10 +18,12 @@ const MIGRATION_V1_SQL = [
   )`,
   `CREATE TABLE IF NOT EXISTS memo_entries (
     date TEXT NOT NULL,
+    sort_order INTEGER NOT NULL,
     wbs_no TEXT NOT NULL,
     percent INTEGER NOT NULL,
     note TEXT NOT NULL,
-    PRIMARY KEY (date, wbs_no),
+    PRIMARY KEY (date, sort_order),
+    UNIQUE (date, wbs_no),
     FOREIGN KEY (date) REFERENCES daily_memos(date) ON DELETE CASCADE
   )`,
 ];

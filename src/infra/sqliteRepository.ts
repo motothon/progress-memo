@@ -1,6 +1,5 @@
 import type { Repository } from "@/app/repository";
 import { DuplicateWbsError } from "@/domain/errors";
-import { sortMemoEntries } from "@/domain/sortMemoEntries";
 import { sortWbsItems } from "@/domain/wbsOrder";
 import { validateDailyMemo } from "@/domain/validateDailyMemo";
 import type { DailyMemo, MemoEntry, WbsItem } from "@/domain/types";
@@ -97,10 +96,12 @@ export class SqliteRepository implements Repository {
       "INSERT INTO daily_memos (date, issues, notes) VALUES (?, ?, ?)",
       [memo.date, memo.issues, memo.notes],
     );
-    for (const entry of memo.entries) {
+    for (let index = 0; index < memo.entries.length; index += 1) {
+      const entry = memo.entries[index]!;
       await this.sql.execute(
-        "INSERT INTO memo_entries (date, wbs_no, percent, note) VALUES (?, ?, ?, ?)",
-        [memo.date, entry.wbsNo, entry.percent, entry.note],
+        `INSERT INTO memo_entries (date, sort_order, wbs_no, percent, note)
+         VALUES (?, ?, ?, ?, ?)`,
+        [memo.date, index, entry.wbsNo, entry.percent, entry.note],
       );
     }
   }
@@ -122,15 +123,13 @@ export class SqliteRepository implements Repository {
 
   private async loadEntries(date: string): Promise<MemoEntry[]> {
     const rows = await this.sql.select<Record<string, unknown>>(
-      "SELECT wbs_no, percent, note FROM memo_entries WHERE date = ?",
+      "SELECT wbs_no, percent, note FROM memo_entries WHERE date = ? ORDER BY sort_order",
       [date],
     );
-    return sortMemoEntries(
-      rows.map((row) => ({
-        wbsNo: String(row.wbs_no),
-        percent: Number(row.percent),
-        note: String(row.note),
-      })),
-    );
+    return rows.map((row) => ({
+      wbsNo: String(row.wbs_no),
+      percent: Number(row.percent),
+      note: String(row.note),
+    }));
   }
 }

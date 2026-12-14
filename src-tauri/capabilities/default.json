@@ -8,8 +8,6 @@
     "sql:allow-close",
     "sql:allow-execute",
     "sql:allow-load",
-    "sql:allow-select",
-    "dialog:default",
-    "fs:default"
+    "sql:allow-select"
   ]
 }
