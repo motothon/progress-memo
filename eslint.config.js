@@ -24,7 +24,6 @@ export default tseslint.config(
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
-    ignores: ["src/main.tsx"],
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.browser,
@@ -38,24 +37,47 @@ export default tseslint.config(
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
   },
+  {
+    files: ["src/main.tsx"],
+    rules: {
+      "react-refresh/only-export-components": "off",
+    },
+  },
   layerRestriction({
     files: ["src/domain/**/*.{ts,tsx}"],
-    forbidden: ["@/app/*", "@/infra/*", "@/ui/*", "../app/*", "../infra/*", "../ui/*"],
+    forbidden: [
+      "@/app",
+      "@/app/**",
+      "@/infra",
+      "@/infra/**",
+      "@/ui",
+      "@/ui/**",
+      "**/src/app/**",
+      "**/src/infra/**",
+      "**/src/ui/**",
+    ],
     message: "domain は他の層を import できません",
   }),
   layerRestriction({
     files: ["src/app/**/*.{ts,tsx}"],
-    forbidden: ["@/infra/*", "@/ui/*", "../infra/*", "../ui/*"],
+    forbidden: [
+      "@/infra",
+      "@/infra/**",
+      "@/ui",
+      "@/ui/**",
+      "**/src/infra/**",
+      "**/src/ui/**",
+    ],
     message: "app は domain のみ import できます",
   }),
   layerRestriction({
     files: ["src/infra/**/*.{ts,tsx}"],
-    forbidden: ["@/ui/*", "../ui/*"],
+    forbidden: ["@/ui", "@/ui/**", "**/src/ui/**"],
     message: "infra は ui を import できません",
   }),
   layerRestriction({
     files: ["src/ui/**/*.{ts,tsx}"],
-    forbidden: ["@/infra/*", "../infra/*"],
-    message: "ui は infra を import できません（組み立ては main.tsx）",
+    forbidden: ["@/infra", "@/infra/**", "**/src/infra/**"],
+    message: "ui は infra を import できません（組み立ては main.tsx と ProgressMemoApp）",
   }),
 );

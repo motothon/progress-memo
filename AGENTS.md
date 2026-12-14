@@ -28,8 +28,8 @@
 | `src/domain` | 型・純関数 | なし |
 | `src/app` | ユースケース・`Repository` 口 | `domain` のみ |
 | `src/infra` | 保存実装 | `domain`, `app` |
-| `src/ui` | React UI | `domain`, `app`（`infra` 不可） |
-| `src/main.tsx` | 組み立てのみ | すべて |
+| `src/ui` | React UI・`ProgressMemoApp` | `domain`, `app`（`infra` 不可） |
+| `src/main.tsx` | エントリ（`createRuntimeRepository` の注入のみ） | すべて |
 
 ESLint `no-restricted-imports` で違反時は lint 失敗。
 
@@ -50,8 +50,8 @@ ESLint `no-restricted-imports` で違反時は lint 失敗。
 - **数える mutator のみ**: `EqualityOperator`, `ConditionalExpression`, `LogicalOperator`, `ArithmeticOperator`, `BooleanLiteral`, `UnaryOperator`（それ以外は `excludedMutators`）
 - **閾値**: `break: 100`
 - **対象**: `npm run mutate` が `origin/main...HEAD` の差分から `src/**` の本番コードのみ（`*.test.*` と `src-tauri` 除外）
-- **除外（等価変異）**: `src/infra/tauri/**` と `src/infra/runtime.ts` は Tauri / Node で共有できない薄い接続のため Stryker 対象外
-- **等価変異（コメントで無効化）**: `wbsOrder.ts` のパディング／ループ境界の `EqualityOperator`（`<=` 化）は比較結果が変わらないため `Stryker disable` を付与
+- **差分から外すが mutate 対象になりうるファイル**: `src/infra/runtime.ts` は `runtime.test.ts` でモックテストする（Tauri 薄い接続の `src/infra/tauri/**` のみ恒久除外）
+- **`scripts/run-stryker.mjs` で差分対象から除外する型・宣言のみのファイル**: `src/app/repository.ts`, `src/domain/types.ts`, `src/ui/screens.tsx`, `src/vite-env.d.ts`, `src/test/setup.ts`
 
 ## PR 本文のルール
 

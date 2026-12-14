@@ -8,11 +8,17 @@ describe("compareWbsNo", () => {
   });
 
   it("treats missing trailing segments as zero", () => {
+    expect(compareWbsNo("1", "1")).toBe(0);
+    expect(compareWbsNo("2", "2.0")).toBe(0);
     expect(compareWbsNo("1", "1.0")).toBe(0);
     expect(compareWbsNo("1", "1.2")).toBeLessThan(0);
     expect(compareWbsNo("2.5", "2.10")).toBeLessThan(0);
     expect(compareWbsNo("1.2.3", "1.2.3.4")).toBeLessThan(0);
     expect(compareWbsNo("9", "9.0.1")).toBeLessThan(0);
+    expect(compareWbsNo("1.2", "1")).toBeGreaterThan(0);
+    expect(compareWbsNo("1", "1.2")).toBeLessThan(0);
+    expect(compareWbsNo("1.0.2", "1.0")).toBeGreaterThan(0);
+    expect(compareWbsNo("1.0.1", "1.0")).toBe(1);
   });
 
   it("sorts wbs items", () => {

@@ -74,6 +74,5 @@
   },
   "vitest": {
     "configFile": "vitest.config.ts"
-  },
-  "ignorePatterns": ["src/infra/tauri/**"]
+  }
 }

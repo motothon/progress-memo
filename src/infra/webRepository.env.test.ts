@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { WebRepository } from "@/infra/webRepository";
 
 describe("WebRepository without localStorage", () => {
@@ -11,5 +11,17 @@ describe("WebRepository without localStorage", () => {
     const repo = new WebRepository();
     await repo.addWbs({ no: "7", name: "memory-only", assignee: "Z" });
     expect(await repo.listWbs()).toHaveLength(1);
+  });
+});
+
+describe("WebRepository corrupted storage", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it("falls back to empty state when JSON is invalid", async () => {
+    localStorage.setItem("progress-memo:v1", "{not-json");
+    const repo = new WebRepository();
+    expect(await repo.listWbs()).toEqual([]);
   });
 });

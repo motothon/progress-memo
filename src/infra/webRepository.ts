@@ -1,6 +1,8 @@
 import type { Repository } from "@/app/repository";
 import { DuplicateWbsError } from "@/domain/errors";
+import { sortMemoEntries } from "@/domain/sortMemoEntries";
 import { sortWbsItems } from "@/domain/wbsOrder";
+import { validateDailyMemo } from "@/domain/validateDailyMemo";
 import type { DailyMemo, WbsItem } from "@/domain/types";
 
 const STORAGE_KEY = "progress-memo:v1";
@@ -65,10 +67,16 @@ export class WebRepository implements Repository {
 
   async getDailyMemo(date: string): Promise<DailyMemo | null> {
     const memo = this.payload.memos[date];
-    return memo ? structuredClone(memo) : null;
+    if (!memo) {
+      return null;
+    }
+    const copy = structuredClone(memo);
+    copy.entries = sortMemoEntries(copy.entries);
+    return copy;
   }
 
   async saveDailyMemo(memo: DailyMemo): Promise<void> {
+    validateDailyMemo(memo);
     this.payload.memos[memo.date] = structuredClone(memo);
     this.persist();
   }

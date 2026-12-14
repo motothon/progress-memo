@@ -1,30 +1,32 @@
 import type { WbsItem } from "@/domain/types";
 
-function padWbsSegments(segments: number[], length: number): number[] {
-  const padded = segments.slice();
-  // Stryker disable EqualityOperator: <= は余分な 0 パディングのみで compare 結果は変わらない等価変異
-  while (padded.length < length) {
-    padded.push(0);
+function firstNonZeroSegment(segments: number[], start: number): number | null {
+  for (let i = start; i < segments.length; i += 1) {
+    const value = segments[i]!;
+    if (value !== 0) {
+      return value;
+    }
   }
-  // Stryker restore EqualityOperator
-  return padded;
+  return null;
 }
 
 export function compareWbsNo(a: string, b: string): number {
   const pa = a.split(".").map((part) => Number(part));
   const pb = b.split(".").map((part) => Number(part));
-  const len = Math.max(pa.length, pb.length);
-  const left = padWbsSegments(pa, len);
-  const right = padWbsSegments(pb, len);
-  // Stryker disable EqualityOperator: i === len はパディング済み配列の範囲外で等価変異
-  for (let i = 0; i < len; i += 1) {
-    const va = left[i]!;
-    const vb = right[i]!;
-    if (va !== vb) {
-      return va - vb;
+  const shared = Math.min(pa.length, pb.length);
+  for (let i = 0; i < shared; i += 1) {
+    if (pa[i] !== pb[i]) {
+      return pa[i]! - pb[i]!;
     }
   }
-  // Stryker restore EqualityOperator
+  const tailA = firstNonZeroSegment(pa, shared);
+  if (tailA !== null) {
+    return tailA;
+  }
+  const tailB = firstNonZeroSegment(pb, shared);
+  if (tailB !== null) {
+    return -tailB;
+  }
   return 0;
 }
 

@@ -1,5 +1,23 @@
 import { execSync, spawnSync } from "node:child_process";
 
+/** @param {string} file */
+function isMutateTarget(file) {
+  if (!file.startsWith("src/")) return false;
+  if (!/\.(ts|tsx)$/.test(file)) return false;
+  if (file.includes(".test.") || file.includes(".spec.")) return false;
+  if (file.startsWith("src-tauri/")) return false;
+  if (file.startsWith("src/infra/tauri/")) return false;
+
+  const skipReasonOnly = new Set([
+    "src/app/repository.ts",
+    "src/domain/types.ts",
+    "src/ui/screens.tsx",
+    "src/vite-env.d.ts",
+    "src/test/setup.ts",
+  ]);
+  return !skipReasonOnly.has(file);
+}
+
 function listMutateTargets() {
   let output = "";
   try {
@@ -13,18 +31,7 @@ function listMutateTargets() {
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean)
-    .filter((file) => file.startsWith("src/"))
-    .filter((file) => /\.(ts|tsx)$/.test(file))
-    .filter((file) => !file.includes(".test."))
-    .filter((file) => !file.includes(".spec."))
-    .filter((file) => !file.startsWith("src-tauri/"))
-    .filter((file) => !file.startsWith("src/infra/tauri/"))
-    .filter((file) => file !== "src/infra/runtime.ts")
-    .filter((file) => file !== "src/app/repository.ts")
-    .filter((file) => file !== "src/domain/types.ts")
-    .filter((file) => file !== "src/ui/screens.tsx")
-    .filter((file) => file !== "src/main.tsx")
-    .filter((file) => file !== "src/vite-env.d.ts");
+    .filter(isMutateTarget);
 }
 
 const targets = listMutateTargets();
