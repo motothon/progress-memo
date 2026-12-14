@@ -53,8 +53,9 @@ Excel の WBS 一括登録は **TSV を `paste` イベントで流す**（クリ
 
 ### セレクタ方針
 
-- ナビ: `getByRole('button', { name: '今日のメモ' })` など `screens.tsx` の `navLabel` と一致させる。
-- 見出し: `getByRole('heading', { level: 2, name: '…' })` と `title` を一致させる。
+- ナビ・見出しの `name` は **完全一致**のため、常に `exact: true` を付ける（部分一致だとナビを壊しても spec が通ってしまう）。
+- ナビ: `getByRole('button', { name: '今日のメモ', exact: true })` など `screens.tsx` の `navLabel` と一致させる。
+- 見出し: `getByRole('heading', { level: 2, name: '…', exact: true })` と `title` を一致させる。
 - `data-testid` は `app-shell` / `overall-progress` など既存のみ。増やすには `src/` 変更が要る場合は PR 所見に書く。
 
 ## 確かめられないこと
@@ -76,8 +77,9 @@ PR や検証メモには次を含める。
 
 `src/ui/screens.tsx` を変えずに検証だけしたいとき、一時的にローカルで次を試すと spec が意図どおり失敗する。
 
-- ナビボタン文言を 1 文字変える（例: `WBS` → `WBSX`）→ `smoke.spec.ts` の `getByRole('button', { name: 'WBS' })` が失敗。
-- 画面 `title` だけ変える（例: `要確認` → `要確認一覧`）→ h2 の `getByRole('heading', …)` が失敗。
+- `navLabel` `WBS` → `WBSX` → `e2e/helpers/navigation.ts` の `getByRole('button', { name: 'WBS', exact: true })` / `walkAllScreens` が失敗。
+- `navLabel` `Excel出力` → `Excel出力X` → 同 helper の `Excel出力` ボタンが取れず失敗。
+- 画面 `title` `要確認` → `要確認一覧`（ナビは `要確認` のまま）→ h2 の `getByRole('heading', { name: '要確認', exact: true })` が失敗。
 
 本番 PR では `src/` を触らないルールのため、壊し方の確認はローカル作業用とする。
 

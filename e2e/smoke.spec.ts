@@ -12,8 +12,8 @@ test.describe("smoke", () => {
 
     await page.reload();
     await expectAppReady(page);
-    await page.getByRole("button", { name: "WBS" }).click();
-    await page.getByRole("heading", { level: 2, name: "WBS" }).waitFor();
+    await page.getByRole("button", { name: "WBS", exact: true }).click();
+    await page.getByRole("heading", { level: 2, name: "WBS", exact: true }).waitFor();
 
     guard.assertClean();
   });

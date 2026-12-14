@@ -14,7 +14,7 @@ test.describe("fixed date", () => {
     await page.goto("/");
 
     await expectAppReady(page);
-    await page.getByRole("button", { name: "今日のメモ" }).click();
+    await page.getByRole("button", { name: "今日のメモ", exact: true }).click();
     await expectPageLocalDate(page, FIXED_LOCAL_DATE);
 
     guard.assertClean();
