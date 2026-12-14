@@ -50,6 +50,9 @@ describe("AppShell", () => {
     render(<Harness />);
     expect(screen.getByTestId("overall-progress-header")).toHaveTextContent("全体 50%");
     expect(screen.getByTestId("overall-progress")).toHaveTextContent("全体 50%");
+    expect(screen.getByRole("button", { name: "WBS" })).toHaveClass("active");
+    expect(screen.getByRole("button", { name: "今日のメモ" })).not.toHaveClass("active");
+    expect(screen.getByRole("button", { name: "WBS" })).toHaveAttribute("aria-current", "page");
   });
 
   it("shows dash when no WBS items", () => {
@@ -114,6 +117,7 @@ describe("AppShell", () => {
     render(<Harness />);
     await user.click(screen.getByRole("button", { name: "今日のメモ" }));
     expect(screen.getByRole("heading", { level: 2, name: "今日のメモ" })).toBeInTheDocument();
+    expect(screen.queryByTestId("wbs-screen")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "WBS" }));
     expect(screen.getByTestId("wbs-screen")).toBeInTheDocument();
   });

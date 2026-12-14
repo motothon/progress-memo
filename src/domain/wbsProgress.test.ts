@@ -46,6 +46,8 @@ describe("wbsProgress", () => {
     expect(previousPercent("1", memos, "2026-01-02")).toBe(0);
     expect(previousPercent("1", memos, "2026-01-03")).toBe(1);
     expect(previousPercent("1", memos, "2026-01-01")).toBe(0);
+    const single = [memo("2026-02-01", [{ wbsNo: "1", percent: 7 }])];
+    expect(previousPercent("1", single, "2026-02-02")).toBe(7);
   });
 
   it("actualStart and actualEnd pick first threshold days", () => {
@@ -53,6 +55,12 @@ describe("wbsProgress", () => {
     expect(actualEnd("1", memos)).toBe("2026-01-04");
     expect(actualStart("2", memos)).toBe("2026-01-05");
     expect(actualEnd("2", memos)).toBe("");
+    const skipMemos = [
+      memo("2026-01-01", [{ wbsNo: "9", percent: 10 }]),
+      memo("2026-01-02", [{ wbsNo: "1", percent: 100 }]),
+    ];
+    expect(actualEnd("1", skipMemos)).toBe("2026-01-02");
+    expect(actualEnd("9", skipMemos)).toBe("");
   });
 
   it("updatedOn is true only when entry exists on that date", () => {

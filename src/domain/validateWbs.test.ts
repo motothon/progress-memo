@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { isValidWbsNoFormat, validateNewWbs, validateWbsFields } from "@/domain/validateWbs";
+import {
+  isValidWbsNoFormat,
+  normalizePlannedDate,
+  validateNewWbs,
+  validateWbsFields,
+} from "@/domain/validateWbs";
 
 describe("validateWbs", () => {
   it("accepts dotted numeric WBS numbers", () => {
@@ -10,7 +15,14 @@ describe("validateWbs", () => {
     expect(isValidWbsNoFormat("a.1")).toBe(false);
   });
 
-  it("validates planned date order", () => {
+  it("normalizes slash dates and rejects invalid values", () => {
+    expect(normalizePlannedDate("2026/3/9")).toBe("2026-03-09");
+    expect(normalizePlannedDate("")).toBeUndefined();
+    expect(normalizePlannedDate("not-a-date")).toBeNull();
+    expect(normalizePlannedDate("2026-02-30")).toBeNull();
+  });
+
+  it("validates planned date order including same-day", () => {
     const ok = validateWbsFields({
       no: "1",
       name: "n",
@@ -27,6 +39,52 @@ describe("validateWbs", () => {
       plannedEnd: "2026-01-01",
     });
     expect(bad.ok).toBe(false);
+  });
+
+  it("requires name and assignee", () => {
+    expect(validateWbsFields({ no: "1", name: "", assignee: "a" }).ok).toBe(false);
+    expect(validateWbsFields({ no: "1", name: "n", assignee: "" }).ok).toBe(false);
+  });
+
+  it("allows omitted or empty planned dates", () => {
+    const startOnly = validateWbsFields({
+      no: "1",
+      name: "n",
+      assignee: "a",
+      plannedStart: "2026-01-05",
+      plannedEnd: "",
+    });
+    expect(startOnly.ok).toBe(true);
+    if (startOnly.ok) {
+      expect(startOnly.item.plannedEnd).toBeUndefined();
+    }
+    const endOnly = validateWbsFields({
+      no: "2",
+      name: "n",
+      assignee: "a",
+      plannedStart: "",
+      plannedEnd: "2026-01-05",
+    });
+    expect(endOnly.ok).toBe(true);
+  });
+
+  it("rejects invalid planned start or end", () => {
+    expect(
+      validateWbsFields({
+        no: "1",
+        name: "n",
+        assignee: "a",
+        plannedStart: "oops",
+      }).ok,
+    ).toBe(false);
+    expect(
+      validateWbsFields({
+        no: "1",
+        name: "n",
+        assignee: "a",
+        plannedEnd: "oops",
+      }).ok,
+    ).toBe(false);
   });
 
   it("rejects duplicate on create", () => {

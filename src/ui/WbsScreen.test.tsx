@@ -118,6 +118,31 @@ describe("WbsScreen", () => {
     expect((await repo.listWbs())[0]?.name).toBe("new name");
   });
 
+  it("keeps register disabled until preview succeeds", () => {
+    render(
+      <WbsScreen repository={makeRepo()} items={[]} memos={[]} today={today} onItemsChanged={vi.fn()} />,
+    );
+    expect(screen.getByRole("button", { name: "登録" })).toBeDisabled();
+  });
+
+  it("shows planned dates in the table", () => {
+    const items: WbsItem[] = [
+      {
+        no: "1",
+        name: "task",
+        assignee: "A",
+        plannedStart: "2026-01-01",
+        plannedEnd: "2026-01-31",
+      },
+    ];
+    render(
+      <WbsScreen repository={makeRepo()} items={items} memos={[]} today={today} onItemsChanged={vi.fn()} />,
+    );
+    const row = screen.getByTestId("wbs-row-1");
+    expect(within(row).getByText("2026-01-01")).toBeInTheDocument();
+    expect(within(row).getByText("2026-01-31")).toBeInTheDocument();
+  });
+
   it("paste preview success and failure", async () => {
     const user = userEvent.setup();
     const reload = vi.fn();

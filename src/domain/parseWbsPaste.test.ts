@@ -24,6 +24,8 @@ describe("parseWbsPaste", () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.errors.length).toBeGreaterThanOrEqual(2);
+      expect(result.errors[0]?.row).toBe(1);
+      expect(result.errors.some((e) => e.reason.includes("列が不足"))).toBe(true);
     }
   });
 
