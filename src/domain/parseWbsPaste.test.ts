@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { parseWbsPaste } from "@/domain/parseWbsPaste";
+
+describe("parseWbsPaste", () => {
+  it("skips header row and normalizes slash dates", () => {
+    const text = [
+      "番号\t作業\t担当\t予定開始\t予定終了",
+      "1.2\ttask\tAlice\t2026/1/5\t2026/01/10",
+      "",
+      "2\tother\tBob\t\t",
+    ].join("\n");
+    const result = parseWbsPaste(text, []);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.items).toHaveLength(2);
+      expect(result.items[0]?.plannedStart).toBe("2026-01-05");
+      expect(result.items[1]?.plannedStart).toBeUndefined();
+    }
+  });
+
+  it("collects all row errors and registers nothing", () => {
+    const text = ["bad\tonly\tthree", "x\ta\tb\tc\td"].join("\n");
+    const result = parseWbsPaste(text, []);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("rejects duplicate numbers within paste and against existing", () => {
+    const dup = "1\ta\tA\t\t\n1\tb\tB\t\t";
+    const r1 = parseWbsPaste(dup, []);
+    expect(r1.ok).toBe(false);
+    const r2 = parseWbsPaste("2\tx\tX\t\t", ["2"]);
+    expect(r2.ok).toBe(false);
+  });
+
+  it("rejects start after end", () => {
+    const text = "3\tt\tT\t2026-02-02\t2026-02-01";
+    const result = parseWbsPaste(text, []);
+    expect(result.ok).toBe(false);
+  });
+});
