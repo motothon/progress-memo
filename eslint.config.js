@@ -65,6 +65,9 @@ export default tseslint.config(
       "@/infra/**",
       "@/ui",
       "@/ui/**",
+      "**/app/**",
+      "**/infra/**",
+      "**/ui/**",
       "**/src/app/**",
       "**/src/infra/**",
       "**/src/ui/**",
@@ -78,6 +81,8 @@ export default tseslint.config(
       "@/infra/**",
       "@/ui",
       "@/ui/**",
+      "**/infra/**",
+      "**/ui/**",
       "**/src/infra/**",
       "**/src/ui/**",
     ],
@@ -85,12 +90,12 @@ export default tseslint.config(
   }),
   layerRestriction({
     files: ["src/infra/**/*.{ts,tsx}"],
-    forbidden: ["@/ui", "@/ui/**", "**/src/ui/**"],
+    forbidden: ["@/ui", "@/ui/**", "**/ui/**", "**/src/ui/**"],
     message: "infra は ui を import できません",
   }),
   layerRestriction({
     files: ["src/ui/**/*.{ts,tsx}"],
-    forbidden: ["@/infra", "@/infra/**", "**/src/infra/**"],
+    forbidden: ["@/infra", "@/infra/**", "**/infra/**", "**/src/infra/**"],
     message: "ui は infra を import できません（組み立ては main.tsx と ProgressMemoApp）",
   }),
 );

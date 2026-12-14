@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 const fixtures = [
   "scripts/eslint-layer-fixtures/domain-imports-infra.ts",
   "scripts/eslint-layer-fixtures/domain-imports-infra-relative.ts",
+  "scripts/eslint-layer-fixtures/domain-imports-parent-infra.ts",
 ];
 
 for (const fixture of fixtures) {
