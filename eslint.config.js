@@ -28,11 +28,22 @@ export default tseslint.config(
       "reports",
       ".stryker-tmp",
       "scripts/eslint-layer-fixtures/**",
+      "test-results/**",
+      "playwright-report/**",
     ],
   },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    files: ["e2e/**/*.ts", "playwright.config.ts"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      globals: globals.node,
+    },
+  },
+  {
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
+    ignores: ["e2e/**", "playwright.config.ts"],
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.browser,

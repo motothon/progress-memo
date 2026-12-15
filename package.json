@@ -13,7 +13,8 @@
     "lint:layer-guard": "node scripts/verify-eslint-layer-guard.mjs",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run --config vitest.config.ts",
-    "mutate": "node scripts/run-stryker.mjs"
+    "mutate": "node scripts/run-stryker.mjs",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@tauri-apps/api": "^2",
@@ -33,7 +34,9 @@
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
     "@types/better-sqlite3": "^7.6.13",
+    "@playwright/test": "^1.55.1",
     "@types/node": "^24.10.1",
+    "exceljs": "^4.4.0",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^6.0.2",
