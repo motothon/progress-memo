@@ -11,11 +11,21 @@
   padding: 1rem 1.5rem;
   background: #fff;
   border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .app-header h1 {
   margin: 0;
   font-size: 1.25rem;
+}
+
+.app-header-overall {
+  font-size: 0.875rem;
+  color: #444;
+  text-align: right;
 }
 
 .app-body {

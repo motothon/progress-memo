@@ -1,0 +1,91 @@
+.wbs-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.wbs-screen h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.wbs-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.wbs-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.wbs-paste textarea {
+  width: 100%;
+  font-family: inherit;
+  margin-bottom: 0.5rem;
+}
+
+.wbs-paste-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.wbs-paste-disabled {
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.wbs-errors {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #b00020;
+}
+
+.wbs-field-error {
+  color: #b00020;
+  font-size: 0.875rem;
+  margin: 0.25rem 0;
+}
+
+.wbs-table-wrap {
+  overflow-x: auto;
+}
+
+.wbs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background: #fff;
+}
+
+.wbs-table th,
+.wbs-table td {
+  border: 1px solid #ddd;
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.wbs-table th {
+  background: #f0f0f0;
+}
+
+.wbs-today-badge {
+  display: inline-block;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: #fff3cd;
+  font-size: 0.75rem;
+}
+
+.wbs-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
